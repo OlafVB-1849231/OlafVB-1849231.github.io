@@ -1,0 +1,1686 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Benchmark results overview</title><style>
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+body { margin: 0; background: Canvas; color: CanvasText; } main { max-width: 1400px; margin: auto; padding: 2rem; }
+a { color: LinkText; } .muted { color: GrayText; } .error { color: #b42318; } .card, table { border: 1px solid ButtonBorder; border-radius: .5rem; }
+.card { padding: 1rem; margin: 1rem 0; } .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; margin: 1rem 0; } th, td { padding: .7rem; border-bottom: 1px solid ButtonBorder; text-align: left; vertical-align: top; }
+tr:last-child td { border-bottom: 0; } th { background: color-mix(in srgb, CanvasText 8%, transparent); } code { overflow-wrap: anywhere; }
+.family-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1rem; } .diagram { width: 100%; max-height: 470px; object-fit: contain; background: white; }
+.plotly-chart { min-height: 440px; } input, button, select { font: inherit; padding: .45rem; } button { cursor: pointer; }
+.topbar { display: flex; gap: .75rem; align-items: center; margin-bottom: 1.5rem; padding-bottom: .75rem; border-bottom: 1px solid ButtonBorder; }
+.topbar a { border: 1px solid ButtonBorder; border-radius: .35rem; padding: .45rem .7rem; text-decoration: none; }
+.flowlog-timing-setting { margin-bottom: 1rem; } .flowlog-timing-setting small { display: block; }
+
+.results-overview { max-width: none; margin: 0; padding: 0; height: 100dvh; display: flex; flex-direction: column; }
+.results-overview > * { flex-shrink: 0; }
+.results-table-scroll { flex: 1 1 auto; min-height: 12rem; overflow: auto; border: 1px solid ButtonBorder; }
+.results-table { width: max-content; min-width: 100%; margin: 0; border: 0; border-radius: 0; overflow: visible; }
+.results-table th, .results-table td { padding: .5rem .6rem; font-size: .9rem; }
+.results-table thead th { position: sticky; top: 0; z-index: 2; background: Canvas; box-shadow: 0 1px 0 ButtonBorder; }
+.results-table tbody td.benchmark-column { position: sticky; left: 0; z-index: 1; background: Canvas; box-shadow: 1px 0 0 ButtonBorder; }
+.results-table thead th.benchmark-column { left: 0; z-index: 3; }
+.results-table th:nth-child(n+8), .results-table td:nth-child(n+8) { min-width: 8rem; max-width: 12rem; overflow-wrap: anywhere; }
+.results-table td.benchmark-column, .results-table td:nth-child(3) { max-width: 18rem; overflow-wrap: anywhere; }
+.benchmark-group-header { display: flex; align-items: center; gap: .75rem; }
+.benchmark-group-toggle { flex: 1; text-align: left; border: 0; background: transparent; color: inherit; }
+.benchmark-group-toggle::before { content: '▸'; display: inline-block; width: 1.2rem; }
+.benchmark-group-toggle[aria-expanded="true"]::before { content: '▾'; }
+.benchmark-group-heading th { background: color-mix(in srgb, CanvasText 8%, Canvas); }
+.benchmark-plot-dialog { width: min(1100px, 90vw); max-height: 90vh; overflow: auto; background: Canvas; color: CanvasText; border: 1px solid ButtonBorder; border-radius: .5rem; }
+.benchmark-plot-dialog::backdrop { background: rgb(0 0 0 / .5); }
+.csv-export { display: inline-block; border: 1px solid ButtonBorder; border-radius: .35rem; padding: .45rem .7rem; text-decoration: none; }
+</style>
+<main class="results-overview"><h1>Benchmark results overview</h1><p>55 benchmark runs loaded. Standalone results snapshot. </p>
+
+<p>Times are medians in seconds. FlowLog: runtime only, excluding compilation.
+</p>
+
+<div class="results-table-scroll" role="region" aria-label="Benchmark results table" tabindex="0">
+<p class="muted">Totals sum case medians across all loaded benchmarks. Shared benchmark totals include only cases with timed successful results for every implementation in the same run, benchmark, dataset, and thread count.</p>
+<table class="results-table">
+<thead><tr><th class="benchmark-column">Benchmarks</th><th>Run</th><th>Description</th><th>Started</th><th>Completed</th><th>Case bundles</th><th>Threads</th><th>datafusion-Base-Edge-AAJ-PartTC-TCFirst-HashSrc</th><th>duckdb</th><th>flowlog</th><th>umbra</th></tr></thead>
+
+<tbody>
+
+<tr>
+<td class="benchmark-column">TC on G5K</td><td><code>20261209T150202Z-100-24903</code></td><td>—</td><td>2026-12-09T15:02:02Z</td><td>2026-12-09T15:03:48Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.017 s">1.625 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.040 s">3.085 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.040 s">2.577 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.020 s">2.002 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on G10K</td><td><code>20261209T150349Z-10437-27201</code></td><td>—</td><td>2026-12-09T15:03:49Z</td><td>2026-12-09T15:09:53Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.685 s">11.958 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.083 s">19.035 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.386 s">20.775 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.027 s">8.922 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on TREE11</td><td><code>20261209T150954Z-44135-29570</code></td><td>—</td><td>2026-12-09T15:09:54Z</td><td>2026-12-09T15:10:58Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.001 s">0.044 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.008 s">0.179 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.010 s">0.087 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.017 s">0.678 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on GRID150</td><td><code>20261209T151059Z-50756-16345</code></td><td>—</td><td>2026-12-09T15:10:59Z</td><td>2026-12-09T15:16:00Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.074 s">18.904 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.247 s">9.985 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 1.029 s">12.833 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.033 s">6.988 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on epinions</td><td><code>20261209T151601Z-78723-31073</code></td><td>—</td><td>2026-12-09T15:16:01Z</td><td>2026-12-09T15:21:08Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: Unavailable">Unavailable</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: Unavailable">Unavailable</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: Unavailable">Unavailable</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: Unavailable">Unavailable</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on a1000_50000</td><td><code>20261209T152109Z-98044-24692</code></td><td>—</td><td>2026-12-09T15:21:09Z</td><td>2026-12-09T15:22:14Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.002 s">0.084 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.027 s">0.301 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.003 s">0.185 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.013 s">0.720 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on a1000_125000</td><td><code>20261209T152215Z-104837-7721</code></td><td>—</td><td>2026-12-09T15:22:15Z</td><td>2026-12-09T15:23:25Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.006 s">0.181 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.020 s">0.464 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.011 s">0.356 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.013 s">0.800 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on a1000_250000</td><td><code>20261209T152326Z-111920-25647</code></td><td>—</td><td>2026-12-09T15:23:26Z</td><td>2026-12-09T15:24:43Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.024 s">0.387 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.042 s">0.837 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.006 s">0.571 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.010 s">0.960 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on a2000_200000</td><td><code>20261209T152443Z-119368-488</code></td><td>—</td><td>2026-12-09T15:24:43Z</td><td>2026-12-09T15:26:09Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.006 s">0.675 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.038 s">1.619 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.013 s">1.141 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.025 s">1.341 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on a2000_500000</td><td><code>20261209T152610Z-127729-4593</code></td><td>—</td><td>2026-12-09T15:26:10Z</td><td>2026-12-09T15:28:11Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.023 s">1.825 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.038 s">3.835 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.027 s">2.368 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.028 s">2.159 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on a2000_1000000</td><td><code>20261209T152811Z-138479-15548</code></td><td>—</td><td>2026-12-09T15:28:11Z</td><td>2026-12-09T15:31:22Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.062 s">5.440 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.063 s">7.991 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.059 s">4.274 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.025 s">3.576 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">Unknown on Unknown</td><td><code>20261209T153122Z-154226-6214</code></td><td>—</td><td>2026-12-09T15:31:22Z</td><td>Unavailable</td><td>0</td><td>Unknown</td>
+
+<td>
+—
+</td>
+
+<td>
+—
+</td>
+
+<td>
+—
+</td>
+
+<td>
+—
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on b18</td><td><code>20261209T153133Z-155484-1259</code></td><td>—</td><td>2026-12-09T15:31:33Z</td><td>2026-12-09T15:32:45Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.001 s">0.154 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.022 s">0.382 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.006 s">0.246 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.031 s">0.906 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on b19</td><td><code>20261209T153246Z-162506-10367</code></td><td>—</td><td>2026-12-09T15:32:46Z</td><td>2026-12-09T15:34:10Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.003 s">0.330 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.025 s">0.608 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.008 s">0.477 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.055 s">1.231 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on c1000</td><td><code>20261209T153411Z-169940-3212</code></td><td>—</td><td>2026-12-09T15:34:11Z</td><td>2026-12-09T15:35:36Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.058 s">3.795 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.004 s">0.172 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.003 s">0.189 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.012 s">1.122 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on c2000</td><td><code>20261209T153537Z-178524-21793</code></td><td>—</td><td>2026-12-09T15:35:37Z</td><td>2026-12-09T15:38:20Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.116 s">18.177 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.006 s">0.383 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.004 s">0.545 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.029 s">1.800 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on c3000</td><td><code>20261209T153820Z-194195-5718</code></td><td>—</td><td>2026-12-09T15:38:20Z</td><td>2026-12-09T15:44:24Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.230 s">54.563 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.366 s">3.041 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.008 s">1.159 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.030 s">2.481 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on c4000</td><td><code>20261209T154425Z-227828-26157</code></td><td>—</td><td>2026-12-09T15:44:25Z</td><td>2026-12-09T15:47:34Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: Unavailable">Unavailable</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 1.292 s">4.495 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.049 s">2.175 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.020 s">3.191 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on k500</td><td><code>20261209T154735Z-242929-4267</code></td><td>—</td><td>2026-12-09T15:47:35Z</td><td>2026-12-09T15:48:53Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.045 s">0.647 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.033 s">1.005 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.015 s">0.586 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.019 s">0.818 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on k1000</td><td><code>20261209T154854Z-250572-28447</code></td><td>—</td><td>2026-12-09T15:48:54Z</td><td>2026-12-09T15:52:28Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.400 s">8.779 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.076 s">9.001 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.070 s">4.881 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.030 s">3.354 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">Unknown on Unknown</td><td><code>20261209T155228Z-268414-3780</code></td><td>—</td><td>2026-12-09T15:52:29Z</td><td>Unavailable</td><td>0</td><td>Unknown</td>
+
+<td>
+—
+</td>
+
+<td>
+—
+</td>
+
+<td>
+—
+</td>
+
+<td>
+—
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on k2000</td><td><code>20261209T155239Z-269660-18614</code></td><td>—</td><td>2026-12-09T15:52:39Z</td><td>2026-12-09T16:04:56Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: Unavailable">Unavailable</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: Unavailable">Unavailable</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.557 s">52.681 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.275 s">35.399 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on m4_2048</td><td><code>20261209T160457Z-324629-21386</code></td><td>—</td><td>2026-12-09T16:04:57Z</td><td>2026-12-09T16:05:59Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.001 s">0.014 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.004 s">0.119 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.002 s">0.018 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.016 s">0.595 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on m16_512</td><td><code>20261209T160600Z-331182-26311</code></td><td>—</td><td>2026-12-09T16:06:00Z</td><td>2026-12-09T16:07:03Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.001 s">0.025 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.008 s">0.127 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.001 s">0.023 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.008 s">0.615 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on m64_128</td><td><code>20261209T160704Z-337786-25342</code></td><td>—</td><td>2026-12-09T16:07:04Z</td><td>2026-12-09T16:08:08Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.006 s">0.090 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.032 s">0.179 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.013 s">0.042 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.009 s">0.669 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on m256_32</td><td><code>20261209T160808Z-344447-28218</code></td><td>—</td><td>2026-12-09T16:08:08Z</td><td>2026-12-09T16:09:17Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.002 s">0.513 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.060 s">0.339 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.005 s">0.119 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.011 s">0.801 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on m1024_8</td><td><code>20261209T160918Z-351514-11732</code></td><td>—</td><td>2026-12-09T16:09:18Z</td><td>2026-12-09T16:11:05Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.032 s">6.905 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.122 s">1.012 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.002 s">0.453 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.019 s">1.326 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on m4096_2</td><td><code>20261209T161106Z-362161-19431</code></td><td>—</td><td>2026-12-09T16:11:06Z</td><td>2026-12-09T16:14:15Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: Unavailable">Unavailable</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.527 s">3.358 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.008 s">2.434 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.039 s">3.201 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on p1000</td><td><code>20261209T161416Z-377247-1181</code></td><td>—</td><td>2026-12-09T16:14:16Z</td><td>2026-12-09T16:15:39Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.043 s">3.593 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.004 s">0.149 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.002 s">0.152 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.010 s">0.989 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on p2000</td><td><code>20261209T161540Z-385719-19425</code></td><td>—</td><td>2026-12-09T16:15:40Z</td><td>2026-12-09T16:18:16Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.076 s">17.258 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.004 s">0.250 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.002 s">0.386 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.017 s">1.524 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on p3000</td><td><code>20261209T161816Z-400716-31131</code></td><td>—</td><td>2026-12-09T16:18:16Z</td><td>2026-12-09T16:23:19Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.133 s">44.842 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.080 s">1.036 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.012 s">0.687 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.022 s">2.143 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on p4000</td><td><code>20261209T162320Z-428944-29048</code></td><td>—</td><td>2026-12-09T16:23:20Z</td><td>2026-12-09T16:26:13Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: Unavailable">Unavailable</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.241 s">1.982 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.009 s">1.217 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.020 s">2.763 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on s1000_1</td><td><code>20261209T162614Z-442619-18247</code></td><td>—</td><td>2026-12-09T16:26:14Z</td><td>2026-12-09T16:27:25Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.024 s">1.204 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.004 s">0.204 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.003 s">0.156 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.014 s">0.937 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on s1000_3</td><td><code>20261209T162725Z-449937-2767</code></td><td>—</td><td>2026-12-09T16:27:25Z</td><td>2026-12-09T16:28:33Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.004 s">0.427 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.110 s">0.376 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.007 s">0.146 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.011 s">0.814 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on s1000_4</td><td><code>20261209T162834Z-456977-6379</code></td><td>—</td><td>2026-12-09T16:28:34Z</td><td>2026-12-09T16:29:41Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.002 s">0.335 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.038 s">0.306 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.003 s">0.156 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.009 s">0.779 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on s2000_1</td><td><code>20261209T162942Z-463916-15082</code></td><td>—</td><td>2026-12-09T16:29:42Z</td><td>2026-12-09T16:31:22Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.032 s">5.418 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.304 s">0.987 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.010 s">0.464 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.025 s">1.358 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on s2000_3</td><td><code>20261209T163123Z-473930-6142</code></td><td>—</td><td>2026-12-09T16:31:23Z</td><td>2026-12-09T16:32:44Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.016 s">1.920 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.085 s">0.937 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.012 s">0.538 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.026 s">1.140 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on s2000_4</td><td><code>20261209T163245Z-482126-11750</code></td><td>—</td><td>2026-12-09T16:32:45Z</td><td>2026-12-09T16:34:03Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.006 s">1.414 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.141 s">0.793 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.019 s">0.605 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.011 s">1.072 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on t500</td><td><code>20261209T163403Z-490095-14804</code></td><td>—</td><td>2026-12-09T16:34:03Z</td><td>2026-12-09T16:35:09Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.011 s">0.114 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.013 s">0.278 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.006 s">0.150 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.008 s">0.681 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on t1000</td><td><code>20261209T163510Z-496833-23387</code></td><td>—</td><td>2026-12-09T16:35:10Z</td><td>2026-12-09T16:36:40Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.054 s">1.021 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.032 s">1.416 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.023 s">0.896 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.023 s">0.963 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on t1500</td><td><code>20261209T163641Z-504977-17099</code></td><td>—</td><td>2026-12-09T16:36:41Z</td><td>2026-12-09T16:39:34Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.173 s">5.582 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.044 s">6.093 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.022 s">3.080 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.111 s">2.331 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on t2000</td><td><code>20261209T163935Z-518844-31923</code></td><td>—</td><td>2026-12-09T16:39:35Z</td><td>2026-12-09T16:45:38Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.665 s">19.636 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.076 s">17.479 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.147 s">7.447 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.070 s">5.358 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on u1000_50000</td><td><code>20261209T164539Z-547392-4685</code></td><td>—</td><td>2026-12-09T16:45:39Z</td><td>2026-12-09T16:46:49Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.003 s">0.198 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.022 s">0.632 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.007 s">0.465 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.030 s">0.842 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on u1000_125000</td><td><code>20261209T164650Z-554581-10872</code></td><td>—</td><td>2026-12-09T16:46:50Z</td><td>2026-12-09T16:48:09Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.010 s">0.463 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.024 s">1.272 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.016 s">0.920 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.011 s">1.127 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on u1000_250000</td><td><code>20261209T164809Z-562478-9267</code></td><td>—</td><td>2026-12-09T16:48:09Z</td><td>2026-12-09T16:49:45Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.016 s">1.063 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.034 s">2.364 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.019 s">1.597 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.020 s">1.574 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on u2000_200000</td><td><code>20261209T164946Z-571614-10090</code></td><td>—</td><td>2026-12-09T16:49:46Z</td><td>2026-12-09T16:51:52Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.009 s">1.855 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.055 s">5.001 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.064 s">3.346 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.013 s">2.597 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on u2000_500000</td><td><code>20261209T165153Z-583504-5834</code></td><td>—</td><td>2026-12-09T16:51:53Z</td><td>2026-12-09T16:55:34Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.095 s">4.796 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.176 s">12.129 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.402 s">8.098 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.077 s">5.421 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on u2000_1000000</td><td><code>20261209T165535Z-603349-13170</code></td><td>—</td><td>2026-12-09T16:55:35Z</td><td>2026-12-09T17:02:18Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: 0.152 s">13.924 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.062 s">24.606 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.462 s">15.635 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.013 s">9.688 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on y500_4000</td><td><code>20261209T170218Z-638215-18587</code></td><td>—</td><td>2026-12-09T17:02:18Z</td><td>2026-12-09T17:05:17Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: Unavailable">Unavailable</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.232 s">2.372 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.012 s">1.576 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.053 s">2.849 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on y500_8000</td><td><code>20261209T170517Z-652327-29401</code></td><td>—</td><td>2026-12-09T17:05:17Z</td><td>2026-12-09T17:08:55Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: Unavailable">Unavailable</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.578 s">7.211 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.156 s">7.234 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: Unavailable">Unavailable</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on y1000_4000</td><td><code>20261209T170856Z-669676-2157</code></td><td>—</td><td>2026-12-09T17:08:56Z</td><td>2026-12-09T17:11:59Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: Unavailable">Unavailable</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.313 s">2.921 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.007 s">1.987 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.027 s">2.886 s</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">TC on y1000_8000</td><td><code>20261209T171200Z-684214-17368</code></td><td>—</td><td>2026-12-09T17:12:00Z</td><td>2026-12-09T17:15:51Z</td><td>4</td><td>14</td>
+
+<td>
+
+<span title="Standard deviation: Unavailable">Unavailable</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.884 s">8.068 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: 0.102 s">8.742 s</span>
+
+</td>
+
+<td>
+
+<span title="Standard deviation: Unavailable">Unavailable</span>
+
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">Unknown on Unknown</td><td><code>20261209T171552Z-702771-10295</code></td><td>—</td><td>2026-12-09T17:15:52Z</td><td>2026-12-09T17:16:02Z</td><td>0</td><td>Unknown</td>
+
+<td>
+—
+</td>
+
+<td>
+—
+</td>
+
+<td>
+—
+</td>
+
+<td>
+—
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">Unknown on Unknown</td><td><code>20261209T171602Z-704043-11581</code></td><td>—</td><td>2026-12-09T17:16:03Z</td><td>2026-12-09T17:16:12Z</td><td>0</td><td>Unknown</td>
+
+<td>
+—
+</td>
+
+<td>
+—
+</td>
+
+<td>
+—
+</td>
+
+<td>
+—
+</td>
+
+
+</tr>
+
+<tr>
+<td class="benchmark-column">Unknown on Unknown</td><td><code>20261209T171613Z-705289-9186</code></td><td>—</td><td>2026-12-09T17:16:13Z</td><td>2026-12-09T17:16:23Z</td><td>0</td><td>Unknown</td>
+
+<td>
+—
+</td>
+
+<td>
+—
+</td>
+
+<td>
+—
+</td>
+
+<td>
+—
+</td>
+
+
+</tr>
+
+</tbody>
+
+<tfoot><tr><th colspan="7">Totals / average relative time</th>
+
+<td><strong>Total: 260.176 s</strong></td>
+
+<td><strong>Total: 170.415 s</strong></td>
+
+<td><strong>Total: 176.875 s</strong></td>
+
+<td><strong>Total: 135.490 s</strong></td>
+
+</tr>
+<tr><th colspan="7">Shared benchmarks only (41 cases)</th>
+<td><strong>260.176 s</strong></td><td><strong>140.008 s</strong></td><td><strong>98.828 s</strong></td><td><strong>85.200 s</strong></td>
+</tr>
+<tr><th colspan="7">All implementations combined</th><td colspan="4"><strong>Total: 742.956 s</strong><br>Shared benchmarks only: <strong>584.212 s</strong></td>
+</tr></tfoot>
+</table>
+</div>
+
+<script>
+document.querySelectorAll('.benchmark-group-toggle').forEach(button => {
+  button.addEventListener('click', () => {
+    const rows = document.getElementById(button.getAttribute('aria-controls'));
+    const expanded = button.getAttribute('aria-expanded') !== 'true';
+    rows.hidden = !expanded;
+    button.setAttribute('aria-expanded', String(expanded));
+  });
+});
+</script>
+</main></html>
