@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore benchmark results and the cherrypick benchmark comparison.">
+  <title>Benchmarks</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: Canvas; color: CanvasText; }
+    main { max-width: 960px; margin: auto; padding: clamp(1.5rem, 6vw, 4rem); }
+    h1 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3rem); }
+    .intro { color: GrayText; line-height: 1.6; margin-bottom: 2rem; }
+    nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
+    .card { display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid ButtonBorder; border-radius: .75rem; color: inherit; text-decoration: none; }
+    .card:hover { background: color-mix(in srgb, CanvasText 5%, Canvas); }
+    .card:focus-visible { outline: 3px solid LinkText; outline-offset: 4px; }
+    h2 { margin: 0 0 .75rem; font-size: 1.3rem; }
+    .card p { margin: 0 0 1.5rem; color: GrayText; line-height: 1.6; }
+    .link-label { margin-top: auto; color: LinkText; text-decoration: underline; text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Benchmarks</h1>
+    <p class="intro">Explore the benchmark results and compare implementation performance.</p>
+    <nav aria-label="Benchmark pages">
+      <a class="card" href="benchmark_results.html">
+        <h2>Benchmark results</h2>
+        <p>Browse the benchmark results overview, with timings across implementations and datasets.</p>
+        <span class="link-label">View benchmark results <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="card" href="cherrypick.html">
+        <h2>Cherrypick benchmarks</h2>
+        <p>Explore the cherrypick results, including the DataFusion dynamic baseline comparison.</p>
+        <span class="link-label">View cherrypick benchmarks <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>
